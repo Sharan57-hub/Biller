@@ -23,7 +23,6 @@ import type {
   TenderMethod,
   TransactionRecord,
 } from '../types/pos';
-import { useAuth } from './AuthContext';
 
 interface BootstrapResponse {
   settings: StoreSettings;
@@ -126,8 +125,6 @@ interface PosContextValue {
 const PosContext = createContext<PosContextValue | null>(null);
 
 export const PosProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user } = useAuth();
-
   const [workspaceLoading, setWorkspaceLoading] = useState<boolean>(true);
   const [activeView, setActiveView] = useState<NavView>('register');
   const [heldDrawerOpen, setHeldDrawerOpen] = useState(false);
@@ -172,13 +169,8 @@ export const PosProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [showToast]
   );
 
-  // Hydrate workspace from backend whenever signed-in user changes
+  // Hydrate workspace from Supabase on mount
   useEffect(() => {
-    if (!user) {
-      setWorkspaceLoading(false);
-      return;
-    }
-
     let cancelled = false;
     setWorkspaceLoading(true);
 
@@ -222,7 +214,7 @@ export const PosProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       cancelled = true;
     };
-  }, [user, showToast]);
+  }, [showToast]);
 
   const activeStore = stores.find((s) => s.id === activeStoreId) ?? stores[0];
   const activeCashier = staff.find((s) => s.id === activeCashierId) ?? staff[0] ?? null;

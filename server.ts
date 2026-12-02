@@ -22,10 +22,12 @@ import {
   updateStoreSettingsRecord,
   upsertProduct,
 } from './src/db/supabaseRepository.ts';
-import { type AuthRequest, requireAuth } from './src/middleware/auth.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const DEFAULT_STORE_UID = 'store-owner-default';
+const DEFAULT_STORE_EMAIL = 'terminal@pulseregister.local';
 
 async function startServer() {
   const app = express();
@@ -33,13 +35,11 @@ async function startServer() {
 
   app.use(express.json());
 
-  // Sync user and load complete store workspace
-  app.get('/api/bootstrap', requireAuth, async (req: AuthRequest, res) => {
+  // Initialize default workspace and load all store data from Supabase
+  app.get('/api/bootstrap', async (_req, res) => {
     try {
-      const uid = req.user!.uid;
-      const email = req.user!.email || `${uid}@pulseregister.local`;
-      await getOrCreateUser(uid, email, req.user!.name ?? null);
-      const data = await getWorkspaceBootstrap(uid);
+      await getOrCreateUser(DEFAULT_STORE_UID, DEFAULT_STORE_EMAIL, 'Store Terminal');
+      const data = await getWorkspaceBootstrap(DEFAULT_STORE_UID);
       res.json(data);
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to load workspace';
@@ -48,9 +48,9 @@ async function startServer() {
   });
 
   // Products
-  app.post('/api/products', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/products', async (req, res) => {
     try {
-      const saved = await upsertProduct(req.user!.uid, req.body);
+      const saved = await upsertProduct(DEFAULT_STORE_UID, req.body);
       res.json(saved);
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to save product';
@@ -58,10 +58,10 @@ async function startServer() {
     }
   });
 
-  app.patch('/api/products/:sku', requireAuth, async (req: AuthRequest, res) => {
+  app.patch('/api/products/:sku', async (req, res) => {
     try {
       const sku = decodeURIComponent(String(req.params.sku));
-      await updateProductFields(req.user!.uid, sku, req.body);
+      await updateProductFields(DEFAULT_STORE_UID, sku, req.body);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to update product';
@@ -69,10 +69,10 @@ async function startServer() {
     }
   });
 
-  app.delete('/api/products/:sku', requireAuth, async (req: AuthRequest, res) => {
+  app.delete('/api/products/:sku', async (req, res) => {
     try {
       const sku = decodeURIComponent(String(req.params.sku));
-      await removeProduct(req.user!.uid, sku);
+      await removeProduct(DEFAULT_STORE_UID, sku);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to delete product';
@@ -81,9 +81,9 @@ async function startServer() {
   });
 
   // Customers
-  app.post('/api/customers', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/customers', async (req, res) => {
     try {
-      const saved = await createCustomerRecord(req.user!.uid, req.body);
+      const saved = await createCustomerRecord(DEFAULT_STORE_UID, req.body);
       res.json(saved);
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to save customer';
@@ -92,9 +92,9 @@ async function startServer() {
   });
 
   // Staff
-  app.post('/api/staff', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/staff', async (req, res) => {
     try {
-      const saved = await createStaffRecord(req.user!.uid, req.body);
+      const saved = await createStaffRecord(DEFAULT_STORE_UID, req.body);
       res.json(saved);
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to add staff member';
@@ -102,10 +102,10 @@ async function startServer() {
     }
   });
 
-  app.patch('/api/staff/:code', requireAuth, async (req: AuthRequest, res) => {
+  app.patch('/api/staff/:code', async (req, res) => {
     try {
       const code = decodeURIComponent(String(req.params.code));
-      await updateStaffRecord(req.user!.uid, code, req.body);
+      await updateStaffRecord(DEFAULT_STORE_UID, code, req.body);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to update staff member';
@@ -113,10 +113,10 @@ async function startServer() {
     }
   });
 
-  app.delete('/api/staff/:code', requireAuth, async (req: AuthRequest, res) => {
+  app.delete('/api/staff/:code', async (req, res) => {
     try {
       const code = decodeURIComponent(String(req.params.code));
-      await removeStaffRecord(req.user!.uid, code);
+      await removeStaffRecord(DEFAULT_STORE_UID, code);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to remove staff member';
@@ -125,10 +125,10 @@ async function startServer() {
   });
 
   // Held Orders
-  app.post('/api/held-orders', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/held-orders', async (req, res) => {
     try {
       const { order, nextTicketNumber } = req.body;
-      const saved = await createHeldOrderRecord(req.user!.uid, order, nextTicketNumber);
+      const saved = await createHeldOrderRecord(DEFAULT_STORE_UID, order, nextTicketNumber);
       res.json(saved);
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to hold ticket';
@@ -136,10 +136,10 @@ async function startServer() {
     }
   });
 
-  app.delete('/api/held-orders/:ticketId', requireAuth, async (req: AuthRequest, res) => {
+  app.delete('/api/held-orders/:ticketId', async (req, res) => {
     try {
       const ticketId = parseInt(String(req.params.ticketId), 10);
-      await removeHeldOrderRecord(req.user!.uid, ticketId);
+      await removeHeldOrderRecord(DEFAULT_STORE_UID, ticketId);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to remove held order';
@@ -148,9 +148,9 @@ async function startServer() {
   });
 
   // Completed Sales / Transactions
-  app.post('/api/sales', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/sales', async (req, res) => {
     try {
-      await recordCompletedSale(req.user!.uid, req.body);
+      await recordCompletedSale(DEFAULT_STORE_UID, req.body);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to record sale';
@@ -159,9 +159,9 @@ async function startServer() {
   });
 
   // Stores
-  app.post('/api/stores', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/stores', async (req, res) => {
     try {
-      const saved = await createStoreBranchRecord(req.user!.uid, req.body);
+      const saved = await createStoreBranchRecord(DEFAULT_STORE_UID, req.body);
       res.json(saved);
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to create branch';
@@ -169,10 +169,10 @@ async function startServer() {
     }
   });
 
-  app.patch('/api/stores/:code', requireAuth, async (req: AuthRequest, res) => {
+  app.patch('/api/stores/:code', async (req, res) => {
     try {
       const code = decodeURIComponent(String(req.params.code));
-      await updateStoreBranchRecord(req.user!.uid, code, req.body);
+      await updateStoreBranchRecord(DEFAULT_STORE_UID, code, req.body);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to update branch';
@@ -181,9 +181,9 @@ async function startServer() {
   });
 
   // Settings
-  app.patch('/api/settings', requireAuth, async (req: AuthRequest, res) => {
+  app.patch('/api/settings', async (req, res) => {
     try {
-      await updateStoreSettingsRecord(req.user!.uid, req.body);
+      await updateStoreSettingsRecord(DEFAULT_STORE_UID, req.body);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to update settings';
@@ -192,9 +192,9 @@ async function startServer() {
   });
 
   // Reset Workspace
-  app.post('/api/reset', requireAuth, async (req: AuthRequest, res) => {
+  app.post('/api/reset', async (_req, res) => {
     try {
-      await resetWorkspaceData(req.user!.uid);
+      await resetWorkspaceData(DEFAULT_STORE_UID);
       res.json({ ok: true });
     } catch (error: unknown) {
       const msg = error instanceof Error ? error.message : 'Failed to reset workspace';

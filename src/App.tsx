@@ -1,13 +1,11 @@
 import React from 'react';
 import { AnalyticsView } from './components/AnalyticsView';
-import { AuthGate } from './components/AuthGate';
 import { HeldOrdersModal } from './components/HeldOrdersModal';
 import { NavRail } from './components/NavRail';
 import { ProductsView } from './components/ProductsView';
 import { RegisterView } from './components/RegisterView';
 import { SettingsView } from './components/SettingsView';
 import { StaffView } from './components/StaffView';
-import { AuthProvider } from './context/AuthContext';
 import { PosProvider, usePos } from './context/PosContext';
 
 const PulseRegisterShell: React.FC = () => {
@@ -58,12 +56,8 @@ const PulseRegisterShell: React.FC = () => {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AuthGate>
-        <PosProvider>
-          <PulseRegisterShell />
-        </PosProvider>
-      </AuthGate>
-    </AuthProvider>
+    <PosProvider>
+      <PulseRegisterShell />
+    </PosProvider>
   );
 }

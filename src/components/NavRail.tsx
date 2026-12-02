@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { formatINR, usePos } from '../context/PosContext';
 import type { NavView } from '../types/pos';
 
@@ -11,7 +10,6 @@ function getInitials(name: string): string {
 }
 
 export const NavRail: React.FC = () => {
-  const { user, signOutUser } = useAuth();
   const {
     activeView,
     setActiveView,
@@ -30,11 +28,7 @@ export const NavRail: React.FC = () => {
       ? 'w-10 h-10 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary flex items-center justify-center transition-colors duration-[90ms]'
       : 'w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-[90ms]';
 
-  const avatarLabel = activeCashier
-    ? getInitials(activeCashier.name)
-    : user?.displayName
-      ? getInitials(user.displayName)
-      : 'OP';
+  const avatarLabel = activeCashier ? getInitials(activeCashier.name) : 'OP';
 
   return (
     <aside className="w-full lg:w-16 min-h-[56px] lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex lg:flex-col items-center justify-between px-4 py-2.5 lg:py-4 lg:px-0 shrink-0 relative z-30">
@@ -164,12 +158,12 @@ export const NavRail: React.FC = () => {
               <div className="pb-2 border-b border-light-outline-variant">
                 <p className="font-body text-label-sm text-light-on-surface-variant">Active Terminal Operator</p>
                 <p className="font-body text-title-md text-light-on-surface mt-0.5 truncate">
-                  {activeCashier ? activeCashier.name : user?.displayName || 'Store Operator'}
+                  {activeCashier ? activeCashier.name : 'Store Operator'}
                 </p>
                 <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums truncate">
                   {activeCashier
                     ? `${activeCashier.role} · ${formatINR(activeCashier.sales, 0)} today`
-                    : user?.email || 'No staff assigned yet'}
+                    : 'No staff assigned yet'}
                 </p>
               </div>
               {staff.length === 0 ? (
@@ -214,27 +208,6 @@ export const NavRail: React.FC = () => {
                   </div>
                 </>
               )}
-
-              <div className="pt-2 mt-1 border-t border-light-outline-variant flex flex-col gap-1.5">
-                {user?.email && (
-                  <p className="font-mono text-mono-sm text-light-on-surface-variant truncate px-0.5">
-                    {user.email}
-                  </p>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCashierMenuOpen(false);
-                    void signOutUser();
-                  }}
-                  className="w-full px-2.5 py-1.5 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    logout
-                  </span>
-                  <span>Sign out</span>
-                </button>
-              </div>
             </div>
           </>
         )}
