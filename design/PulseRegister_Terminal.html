@@ -1,0 +1,889 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseRegister — Unified Counter Terminal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1382f74613cbf0bb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#CA8A04',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDB',
+        'light-on-secondary-container': '#442C00',
+        'light-tertiary': '#00497F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EAF1FF',
+        'light-on-tertiary-container': '#001C37',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9F7F3',
+        'light-on-background': '#1F1B18',
+        'light-surface': '#F9F7F3',
+        'light-surface-dim': '#EAE5DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#ECE7DF',
+        'light-surface-container-high': '#E4DED4',
+        'light-surface-container-highest': '#DDD6CA',
+        'light-on-surface': '#1F1B18',
+        'light-surface-variant': '#E4DED4',
+        'light-on-surface-variant': '#5C544D',
+        'light-outline': '#857C73',
+        'light-outline-variant': '#D5CEC3',
+        'light-inverse-surface': '#2D2723',
+        'light-inverse-on-surface': '#F9F7F3',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFDAD6',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#614000',
+        'dark-on-secondary-container': '#FFEEDB',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A1614',
+        'dark-on-background': '#F2ECE6',
+        'dark-surface': '#1A1614',
+        'dark-surface-dim': '#14110F',
+        'dark-surface-bright': '#38322E',
+        'dark-surface-container-lowest': '#120F0D',
+        'dark-surface-container-low': '#221D1A',
+        'dark-surface-container': '#28231F',
+        'dark-surface-container-high': '#322C28',
+        'dark-surface-container-highest': '#3D3631',
+        'dark-on-surface': '#F2ECE6',
+        'dark-surface-variant': '#3D3631',
+        'dark-on-surface-variant': '#C7BEB5',
+        'dark-outline': '#938A81',
+        'dark-outline-variant': '#474039',
+        'dark-inverse-surface': '#F2ECE6',
+        'dark-inverse-on-surface': '#221D1A',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '90ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Left Navigation Rail (64px on desktop) -->
+    <aside class="w-full lg:w-16 min-h-[56px] lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex lg:flex-col items-center justify-between px-4 py-2.5 lg:py-4 lg:px-0 shrink-0">
+      <div class="flex lg:flex-col items-center gap-4">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" title="PulseRegister">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+        </div>
+
+        <nav aria-label="Primary terminal navigation" class="flex lg:flex-col items-center gap-1.5">
+          <button type="button" aria-label="Register" aria-current="page" class="w-10 h-10 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+          </button>
+          <button type="button" aria-label="Held Orders" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback relative">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span class="w-2 h-2 rounded-full bg-light-primary absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Customers" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          </button>
+          <button type="button" aria-label="Inventory" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          </button>
+          <button type="button" aria-label="Shift Analytics" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex lg:flex-col items-center gap-2">
+        <button type="button" aria-label="Terminal Settings" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center" title="Cashier: Marcus Vance">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">MV</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+
+      <!-- Left Column (7 cols): Smart Catalog & Command Bar -->
+      <section class="lg:col-span-7 flex flex-col p-5 gap-4 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface">
+
+        <!-- Top Utility Header -->
+        <header class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Customer #02 · Main Floor</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer Billing · Marcus Vance</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Offline-First Sync Badge -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Synced · Offline Ready</span>
+            </span>
+
+            <!-- Live Margin Preview Pill -->
+            <span id="margin-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Est. Margin</span>
+              <span id="margin-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">64.2%</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- Command / Barcode Search Bar + Quick Custom Item -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1">
+            <span data-design-text-token="label-sm" class="sr-only font-body text-label-sm">Search catalog or scan barcode</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">qr_code_scanner</span>
+              <input id="catalog-search" type="search" placeholder="Scan barcode, type SKU (#PR-104), or press / to search..." class="w-full pl-9 pr-10 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant absolute right-2.5 pointer-events-none">/</span>
+            </div>
+          </label>
+
+          <button id="btn-add-product" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-tap-feedback ease-tap-feedback shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Product</span>
+          </button>
+
+          <button id="btn-custom-item" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-tap-feedback ease-tap-feedback shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Custom Amount</span>
+          </button>
+        </div>
+
+        <!-- Industry / Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Catalog categories" class="inline-flex flex-wrap items-center gap-1 p-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <button type="button" role="tab" data-category="all" aria-selected="true" class="cat-tab px-3.5 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">All Items</span>
+              </button>
+              <button type="button" role="tab" data-category="Retail" aria-selected="false" class="cat-tab px-3.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Retail</span>
+              </button>
+              <button type="button" role="tab" data-category="Cafe" aria-selected="false" class="cat-tab px-3.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Cafe</span>
+              </button>
+              <button type="button" role="tab" data-category="Services" aria-selected="false" class="cat-tab px-3.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Services</span>
+              </button>
+            </div>
+          </div>
+
+          <span id="catalog-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 SKUs active</span>
+        </div>
+
+        <!-- Catalog SKU Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch">
+          <!-- Populated cleanly via JS from realistic multi-industry catalog -->
+        </div>
+
+      </section>
+
+      <!-- Right Column (5 cols): Live Billing Ticket & Split-Pay Dock -->
+      <section class="lg:col-span-5 flex flex-col justify-between bg-light-surface-container-low p-5 gap-4">
+
+        <div class="flex flex-col gap-3.5">
+          <!-- Ticket Header & Held Orders Switcher -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="active-ticket-badge" data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface tabular-nums">Ticket #1048</span>
+              <button id="btn-switch-hold" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container hover:opacity-90 transition-opacity duration-tap-feedback">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Hold #1046</span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono tabular-nums">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">2</span>
+                </span>
+              </button>
+            </div>
+
+            <button id="btn-clear-ticket" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container transition-colors duration-tap-feedback">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Clear</span>
+            </button>
+          </div>
+
+          <!-- Customer Loyalty Card (One-Tap Attach/Credit) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">Elena Rostova</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Gold Member · 420 pts</p>
+              </div>
+            </div>
+            <button id="btn-loyalty-credit" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-transparent hover:border-light-secondary transition-colors duration-tap-feedback shrink-0">
+              <span id="loyalty-btn-text" data-design-text-token="label-sm" class="font-body text-label-sm">Apply -₹250.00</span>
+            </button>
+          </article>
+
+          <!-- Line Items List -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded flex flex-col divide-y divide-light-outline-variant">
+            <div class="px-3.5 py-2 bg-light-surface-container flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Item &amp; SKU</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Qty / Total</span>
+            </div>
+            <div id="ticket-items" class="divide-y divide-light-outline-variant max-h-[300px] overflow-y-auto">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Billing Summary & Tender Dock -->
+        <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
+
+          <!-- Tip Presets -->
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tip</span>
+            <div class="grid grid-cols-4 gap-1.5 flex-1 max-w-[260px]">
+              <button type="button" data-tip="0" class="tip-btn px-2 py-1 rounded-sm bg-light-surface-container-lowest border border-light-primary text-light-primary font-mono text-mono-sm tabular-nums">0%</button>
+              <button type="button" data-tip="0.10" class="tip-btn px-2 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm tabular-nums">10%</button>
+              <button type="button" data-tip="0.15" class="tip-btn px-2 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm tabular-nums">15%</button>
+              <button type="button" data-tip="0.20" class="tip-btn px-2 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm tabular-nums">20%</button>
+            </div>
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Subtotal</span>
+              <span id="summary-subtotal" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+            </div>
+            <div id="loyalty-row" class="hidden items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Loyalty Credit</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">-₹250.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GST (0%)</span>
+              <span id="summary-tax" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+            </div>
+            <div id="tip-row" class="hidden items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tip</span>
+              <span id="summary-tip" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+            </div>
+            <div class="pt-2 mt-1 border-t border-light-outline-variant flex items-baseline justify-between">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Total Due</span>
+              <span id="summary-total" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Tender Method Selector Tabs -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Tender methods" class="grid grid-cols-4 gap-1.5">
+              <button type="button" role="tab" data-tender="Card" aria-selected="true" class="tender-tab inline-flex items-center justify-center gap-1 px-2 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary transition-colors duration-tap-feedback">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">credit_card</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Card</span>
+              </button>
+              <button type="button" role="tab" data-tender="UPI QR" aria-selected="false" class="tender-tab inline-flex items-center justify-center gap-1 px-2 py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">UPI QR</span>
+              </button>
+              <button type="button" role="tab" data-tender="Cash" aria-selected="false" class="tender-tab inline-flex items-center justify-center gap-1 px-2 py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Cash</span>
+              </button>
+              <button type="button" role="tab" data-tender="Split" aria-selected="false" class="tender-tab inline-flex items-center justify-center gap-1 px-2 py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call_split</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Split</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Action Row -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btn-hold-order" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-tap-feedback ease-tap-feedback">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Hold</span>
+            </button>
+
+            <button id="btn-charge" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.99] transition-colors duration-tap-feedback ease-tap-feedback disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant disabled:border disabled:border-light-outline-variant disabled:pointer-events-none">
+              <span id="charge-label" data-design-text-token="label-lg" class="font-body text-label-lg tabular-nums">Charge ₹0.00</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Payment & Instant QR Receipt Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-tender-tag" data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary uppercase tracking-wider">Card Tender</span>
+          <h2 id="modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mt-0.5">Complete Payment</h2>
+        </div>
+        <button id="btn-close-modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Amount to Collect</span>
+        <span id="modal-amount" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">₹0.00</span>
+      </div>
+
+      <div id="split-breakdown" class="hidden p-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Split 1 (Card · 50%)</span>
+          <span id="split-part-1" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Split 2 (UPI / Cash · 50%)</span>
+          <span id="split-part-2" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="w-12 h-12 rounded bg-light-surface-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px] text-light-on-surface" aria-hidden="true">qr_code_2</span>
+        </div>
+        <div>
+          <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Instant Digital Receipt</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer scans or receives SMS/WhatsApp receipt automatically.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button id="btn-cancel-modal" type="button" class="px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg">
+          <span data-design-text-token="label-lg">Back to Ticket</span>
+        </button>
+        <button id="btn-confirm-sale" type="button" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg">
+          <span data-design-text-token="label-lg">Confirm &amp; Print</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary uppercase tracking-wider">Catalog Setup</span>
+          <h2 id="product-modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mt-0.5">Add Product</h2>
+        </div>
+        <button id="btn-close-product-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Product or Service Name</span>
+          <input id="new-prod-name" type="text" placeholder="e.g. Filter Coffee or Haircut" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">SKU Code</span>
+            <input id="new-prod-sku" type="text" placeholder="PR-101" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Price (₹)</span>
+            <input id="new-prod-price" type="number" min="1" step="1" placeholder="250" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Category</span>
+          <select id="new-prod-cat" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <option value="Retail">Retail</option>
+            <option value="Cafe">Cafe</option>
+            <option value="Services">Services</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button id="btn-cancel-product" type="button" class="px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="btn-save-product" type="button" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg">
+          <span data-design-text-token="label-lg">Save Product</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded bg-light-inverse-surface text-light-inverse-on-surface flex items-center gap-2 border border-light-outline-variant">
+    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Sale completed</span>
+  </div>
+
+  <script>
+    (function () {
+      const CATALOG = [];
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let loyaltyApplied = false;
+      let tipRate = 0;
+      let activeTender = 'Card';
+      let ticketNumber = 1048;
+
+      let cart = [];
+
+      const catalogGrid = document.getElementById('catalog-grid');
+      const catalogCount = document.getElementById('catalog-count');
+      const searchInput = document.getElementById('catalog-search');
+      const ticketItemsEl = document.getElementById('ticket-items');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const taxEl = document.getElementById('summary-tax');
+      const tipEl = document.getElementById('summary-tip');
+      const tipRow = document.getElementById('tip-row');
+      const loyaltyRow = document.getElementById('loyalty-row');
+      const totalEl = document.getElementById('summary-total');
+      const chargeBtn = document.getElementById('btn-charge');
+      const chargeLabel = document.getElementById('charge-label');
+      const marginValue = document.getElementById('margin-value');
+
+      function formatMoney(n) {
+        return '₹' + Math.max(0, n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderCatalog() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = CATALOG.filter(item => {
+          const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+          const matchesQuery = !q || item.name.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        catalogCount.textContent = filtered.length + (filtered.length === 1 ? ' SKU active' : ' SKUs active');
+
+        if (CATALOG.length === 0) {
+          catalogGrid.innerHTML = `
+            <div class="col-span-full p-10 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center justify-center text-center gap-3">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">No products added yet</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Add your own products or services to start billing, or use Custom Amount for quick charges.</p>
+              </div>
+              <button id="btn-empty-add-product" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Add First Product</span>
+              </button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById('btn-empty-add-product');
+          if (emptyBtn) emptyBtn.addEventListener('click', openProductModal);
+          return;
+        }
+
+        if (filtered.length === 0) {
+          catalogGrid.innerHTML = '<div class="col-span-full p-8 rounded bg-light-surface-container-lowest border border-light-outline-variant text-center"><p class="font-body text-body-md text-light-on-surface-variant">No matching items or SKUs found.</p></div>';
+          return;
+        }
+
+        catalogGrid.innerHTML = filtered.map(item => `
+          <div
+            role="button"
+            tabindex="0"
+            data-sku="${item.id}"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="sku-card p-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary active:scale-[0.99] transition-colors duration-tap-feedback ease-tap-feedback cursor-pointer flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <header class="flex items-start justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#${item.id}</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full ${item.lowStock ? 'bg-warning-container text-on-warning-container' : 'bg-light-surface-container-low text-light-on-surface-variant'}">${item.stock}</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">${item.name}</h3>
+              <div class="flex items-baseline justify-between mt-1.5">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatMoney(item.price)}</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">${item.category}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        catalogGrid.querySelectorAll('.sku-card').forEach(card => {
+          card.addEventListener('click', () => addToCart(card.dataset.sku));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              addToCart(card.dataset.sku);
+            }
+          });
+        });
+      }
+
+      function addToCart(sku) {
+        const item = CATALOG.find(i => i.id === sku);
+        if (!item) return;
+        const existing = cart.find(c => c.id === sku);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ ...item, qty: 1 });
+        }
+        renderCart();
+      }
+
+      function updateQty(sku, delta) {
+        const idx = cart.findIndex(c => c.id === sku);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function computeTotals() {
+        const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+        const totalCost = cart.reduce((acc, item) => acc + (item.cost || 0) * item.qty, 0);
+        const discount = (loyaltyApplied && subtotal > 0) ? Math.min(250, subtotal) : 0;
+        const taxable = Math.max(0, subtotal - discount);
+        const tax = 0;
+        const tip = taxable * tipRate;
+        const total = taxable + tax + tip;
+        const marginPct = taxable > 0 ? (((taxable - totalCost) / taxable) * 100) : 0;
+        return { subtotal, discount, tax, tip, total, marginPct };
+      }
+
+      function renderCart() {
+        if (cart.length === 0) {
+          ticketItemsEl.innerHTML = '<div class="p-6 text-center"><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ticket is empty. Tap an item or scan a barcode to start.</p></div>';
+        } else {
+          ticketItemsEl.innerHTML = cart.map(item => `
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">${item.name}</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#${item.id} · ${formatMoney(item.price)} ea</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface-container-low">
+                  <button type="button" data-action="dec" data-sku="${item.id}" aria-label="Decrease quantity" class="qty-btn w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-design-text-token="mono-sm" class="w-7 text-center font-mono text-mono-sm text-light-on-surface tabular-nums">${item.qty}</span>
+                  <button type="button" data-action="inc" data-sku="${item.id}" aria-label="Increase quantity" class="qty-btn w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span data-design-text-token="mono-md" class="w-20 text-right font-mono text-mono-md text-light-on-surface tabular-nums">${formatMoney(item.price * item.qty)}</span>
+              </div>
+            </div>
+          `).join('');
+
+          ticketItemsEl.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const delta = btn.dataset.action === 'inc' ? 1 : -1;
+              updateQty(btn.dataset.sku, delta);
+            });
+          });
+        }
+
+        const t = computeTotals();
+        subtotalEl.textContent = formatMoney(t.subtotal);
+        taxEl.textContent = formatMoney(t.tax);
+        totalEl.textContent = formatMoney(t.total);
+        chargeLabel.textContent = 'Charge ' + formatMoney(t.total);
+        chargeBtn.disabled = cart.length === 0;
+
+        marginValue.textContent = t.marginPct.toFixed(1) + '%';
+
+        if (t.discount > 0) {
+          loyaltyRow.classList.remove('hidden');
+          loyaltyRow.classList.add('flex');
+        } else {
+          loyaltyRow.classList.add('hidden');
+          loyaltyRow.classList.remove('flex');
+        }
+
+        if (t.tip > 0) {
+          tipRow.classList.remove('hidden');
+          tipRow.classList.add('flex');
+          tipEl.textContent = formatMoney(t.tip);
+        } else {
+          tipRow.classList.add('hidden');
+          tipRow.classList.remove('flex');
+        }
+      }
+
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.dataset.category;
+          document.querySelectorAll('.cat-tab').forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'cat-tab px-3.5 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-tap-feedback'
+              : 'cat-tab px-3.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback';
+          });
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      const loyaltyBtn = document.getElementById('btn-loyalty-credit');
+      const loyaltyBtnText = document.getElementById('loyalty-btn-text');
+      loyaltyBtn.addEventListener('click', () => {
+        loyaltyApplied = !loyaltyApplied;
+        loyaltyBtn.setAttribute('aria-pressed', loyaltyApplied ? 'true' : 'false');
+        loyaltyBtnText.textContent = loyaltyApplied ? 'Credit Applied' : 'Apply -₹250.00';
+        loyaltyBtn.classList.toggle('border-light-secondary', loyaltyApplied);
+        loyaltyBtn.classList.toggle('border-transparent', !loyaltyApplied);
+        renderCart();
+      });
+
+      document.querySelectorAll('.tip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tipRate = parseFloat(btn.dataset.tip);
+          document.querySelectorAll('.tip-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'tip-btn px-2 py-1 rounded-sm bg-light-surface-container-lowest border border-light-primary text-light-primary font-mono text-mono-sm tabular-nums'
+              : 'tip-btn px-2 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm tabular-nums';
+          });
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll('.tender-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeTender = tab.dataset.tender;
+          document.querySelectorAll('.tender-tab').forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'tender-tab inline-flex items-center justify-center gap-1 px-2 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary transition-colors duration-tap-feedback'
+              : 'tender-tab inline-flex items-center justify-center gap-1 px-2 py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-tap-feedback';
+          });
+        });
+      });
+
+      document.getElementById('btn-clear-ticket').addEventListener('click', () => {
+        cart = [];
+        renderCart();
+      });
+
+      document.getElementById('btn-custom-item').addEventListener('click', () => {
+        const customId = 'PR-900';
+        const existing = cart.find(c => c.id === customId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: customId, name: 'Custom Misc Charge', category: 'Custom', price: 500.00, cost: 170.00, qty: 1 });
+        }
+        renderCart();
+      });
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      document.getElementById('btn-hold-order').addEventListener('click', () => {
+        if (cart.length === 0) return;
+        showToast('Ticket #' + ticketNumber + ' placed on Hold');
+        ticketNumber += 1;
+        document.getElementById('active-ticket-badge').textContent = 'Ticket #' + ticketNumber;
+        cart = [];
+        renderCart();
+      });
+
+      const modal = document.getElementById('checkout-modal');
+      const splitBox = document.getElementById('split-breakdown');
+
+      chargeBtn.addEventListener('click', () => {
+        const t = computeTotals();
+        document.getElementById('modal-tender-tag').textContent = activeTender + ' Tender';
+        document.getElementById('modal-amount').textContent = formatMoney(t.total);
+        if (activeTender === 'Split') {
+          const half = t.total / 2;
+          document.getElementById('split-part-1').textContent = formatMoney(half);
+          document.getElementById('split-part-2').textContent = formatMoney(t.total - half);
+          splitBox.classList.remove('hidden');
+          splitBox.classList.add('flex');
+        } else {
+          splitBox.classList.add('hidden');
+          splitBox.classList.remove('flex');
+        }
+        modal.classList.remove('hidden');
+      });
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-confirm-sale').addEventListener('click', () => {
+        closeModal();
+        showToast('Ticket #' + ticketNumber + ' paid via ' + activeTender + ' · Digital receipt ready');
+        ticketNumber += 1;
+        document.getElementById('active-ticket-badge').textContent = 'Ticket #' + ticketNumber;
+        cart = [];
+        loyaltyApplied = false;
+        loyaltyBtn.setAttribute('aria-pressed', 'false');
+        loyaltyBtnText.textContent = 'Apply -₹250.00';
+        renderCart();
+      });
+
+      const productModal = document.getElementById('product-modal');
+      function openProductModal() {
+        productModal.classList.remove('hidden');
+        document.getElementById('new-prod-name').focus();
+      }
+      function closeProductModal() {
+        productModal.classList.add('hidden');
+      }
+      document.getElementById('btn-add-product').addEventListener('click', openProductModal);
+      document.getElementById('btn-close-product-modal').addEventListener('click', closeProductModal);
+      document.getElementById('btn-cancel-product').addEventListener('click', closeProductModal);
+      document.getElementById('btn-save-product').addEventListener('click', () => {
+        const nameEl = document.getElementById('new-prod-name');
+        const skuEl = document.getElementById('new-prod-sku');
+        const priceEl = document.getElementById('new-prod-price');
+        const catEl = document.getElementById('new-prod-cat');
+        const name = nameEl.value.trim();
+        const price = parseFloat(priceEl.value);
+        if (!name || isNaN(price) || price <= 0) {
+          showToast('Enter a valid product name and price');
+          return;
+        }
+        const sku = skuEl.value.trim() || ('PR-' + (100 + CATALOG.length + 1));
+        CATALOG.push({
+          id: sku,
+          name: name,
+          category: catEl.value,
+          price: price,
+          cost: Math.round(price * 0.35),
+          stock: 'In stock',
+          lowStock: false
+        });
+        nameEl.value = '';
+        skuEl.value = '';
+        priceEl.value = '';
+        closeProductModal();
+        renderCatalog();
+        showToast(name + ' added to catalog');
+      });
+
+      renderCatalog();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseRegister — Products &amp; Inventory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1382f74613cbf0bb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#CA8A04',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDB',
+        'light-on-secondary-container': '#442C00',
+        'light-tertiary': '#00497F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EAF1FF',
+        'light-on-tertiary-container': '#001C37',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9F7F3',
+        'light-on-background': '#1F1B18',
+        'light-surface': '#F9F7F3',
+        'light-surface-dim': '#EAE5DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#ECE7DF',
+        'light-surface-container-high': '#E4DED4',
+        'light-surface-container-highest': '#DDD6CA',
+        'light-on-surface': '#1F1B18',
+        'light-surface-variant': '#E4DED4',
+        'light-on-surface-variant': '#5C544D',
+        'light-outline': '#857C73',
+        'light-outline-variant': '#D5CEC3',
+        'light-inverse-surface': '#2D2723',
+        'light-inverse-on-surface': '#F9F7F3',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFDAD6',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#614000',
+        'dark-on-secondary-container': '#FFEEDB',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A1614',
+        'dark-on-background': '#F2ECE6',
+        'dark-surface': '#1A1614',
+        'dark-surface-dim': '#14110F',
+        'dark-surface-bright': '#38322E',
+        'dark-surface-container-lowest': '#120F0D',
+        'dark-surface-container-low': '#221D1A',
+        'dark-surface-container': '#28231F',
+        'dark-surface-container-high': '#322C28',
+        'dark-surface-container-highest': '#3D3631',
+        'dark-on-surface': '#F2ECE6',
+        'dark-surface-variant': '#3D3631',
+        'dark-on-surface-variant': '#C7BEB5',
+        'dark-outline': '#938A81',
+        'dark-outline-variant': '#474039',
+        'dark-inverse-surface': '#F2ECE6',
+        'dark-inverse-on-surface': '#221D1A',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '90ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Left Navigation Rail (64px on desktop — Shell Parity) -->
+    <aside class="w-full lg:w-16 min-h-[56px] lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex lg:flex-col items-center justify-between px-4 py-2.5 lg:py-4 lg:px-0 shrink-0">
+      <div class="flex lg:flex-col items-center gap-4">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" title="PulseRegister">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+        </div>
+
+        <nav aria-label="Primary terminal navigation" class="flex lg:flex-col items-center gap-1.5">
+          <button type="button" aria-label="Register" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+          </button>
+          <button type="button" aria-label="Held Orders" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback relative">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span class="w-2 h-2 rounded-full bg-light-primary absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Customers &amp; Staff" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          </button>
+          <button type="button" aria-label="Inventory" aria-current="page" class="w-10 h-10 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          </button>
+          <button type="button" aria-label="Shift Analytics" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex lg:flex-col items-center gap-2">
+        <button type="button" aria-label="Terminal Settings" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center" title="Cashier: Marcus Vance">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">MV</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Products & Inventory Workspace -->
+    <main class="flex-1 flex flex-col p-6 gap-5 bg-light-surface">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Products &amp; Inventory</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Add SKUs, set ₹ pricing, track stock counts, and monitor product margins</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Product categories" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <button type="button" role="tab" data-category="all" aria-selected="true" class="cat-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">All Items</span>
+              </button>
+              <button type="button" role="tab" data-category="Retail" aria-selected="false" class="cat-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Retail</span>
+              </button>
+              <button type="button" role="tab" data-category="Cafe" aria-selected="false" class="cat-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Cafe</span>
+              </button>
+              <button type="button" role="tab" data-category="Services" aria-selected="false" class="cat-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Services</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-add-product" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Product</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3 KPI Summary Cards -->
+      <section aria-label="Inventory overview" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Total Active SKUs</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-success-container text-on-success-container">Synced</span>
+          </header>
+          <div>
+            <p id="kpi-total-skus" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">0</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">No default items — add your own catalog</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Low Stock Alerts</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">≤ 5 units</span>
+          </header>
+          <div>
+            <p id="kpi-low-stock" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">0</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Items needing restock</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Avg Gross Margin</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">GST 0% default</span>
+          </header>
+          <div>
+            <p id="kpi-avg-margin" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">0.0%</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Calculated across catalog SKUs</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Products Table / Empty State Container -->
+      <article class="flex-1 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col overflow-hidden">
+        <header class="px-5 py-3.5 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Catalog Items</h2>
+          <label class="relative flex items-center w-full sm:w-72">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="product-search" type="search" placeholder="Search by product name or SKU..." class="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+        </header>
+
+        <div id="products-content" class="flex-1 flex flex-col">
+          <!-- Populated via JS -->
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary uppercase tracking-wider">New Catalog Item</span>
+          <h2 id="product-modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mt-0.5">Add Product</h2>
+        </div>
+        <button id="btn-close-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Product or Service Name</span>
+          <input id="new-prod-name" type="text" placeholder="e.g. Filter Coffee or Haircut" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">SKU Code</span>
+            <input id="new-prod-sku" type="text" placeholder="PR-101" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Category</span>
+            <select id="new-prod-cat" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="Retail">Retail</option>
+              <option value="Cafe">Cafe</option>
+              <option value="Services">Services</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Selling Price (₹)</span>
+            <input id="new-prod-price" type="number" min="1" step="1" placeholder="250" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Cost Price (₹)</span>
+            <input id="new-prod-cost" type="number" min="0" step="1" placeholder="90" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Opening Stock</span>
+            <input id="new-prod-stock" type="number" min="0" step="1" value="25" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">GST Rate</span>
+            <select id="new-prod-gst" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="0" selected>0%</option>
+              <option value="5">5%</option>
+              <option value="12">12%</option>
+              <option value="18">18%</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button id="btn-cancel-modal" type="button" class="px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="btn-save-product" type="button" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg">
+          <span data-design-text-token="label-lg">Save Product</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded bg-light-inverse-surface text-light-inverse-on-surface flex items-center gap-2 border border-light-outline-variant">
+    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Catalog updated</span>
+  </div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [];
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      const contentEl = document.getElementById('products-content');
+      const modal = document.getElementById('product-modal');
+
+      function formatINR(n) {
+        return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function openModal() {
+        modal.classList.remove('hidden');
+        document.getElementById('new-prod-name').focus();
+      }
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function renderProducts() {
+        document.getElementById('kpi-total-skus').textContent = String(PRODUCTS.length);
+        const lowCount = PRODUCTS.filter(p => p.stock <= 5).length;
+        document.getElementById('kpi-low-stock').textContent = String(lowCount);
+
+        const avgMargin = PRODUCTS.length > 0
+          ? PRODUCTS.reduce((acc, p) => acc + ((p.price - p.cost) / p.price) * 100, 0) / PRODUCTS.length
+          : 0;
+        document.getElementById('kpi-avg-margin').textContent = avgMargin.toFixed(1) + '%';
+
+        if (PRODUCTS.length === 0) {
+          contentEl.innerHTML = `
+            <div class="flex-1 p-12 flex flex-col items-center justify-center text-center gap-3">
+              <div class="w-12 h-12 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">No products in your catalog</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Start from a clean slate by adding your first product, service, or cafe item.</p>
+              </div>
+              <button id="btn-empty-add" type="button" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Add First Product</span>
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-empty-add').addEventListener('click', openModal);
+          return;
+        }
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PRODUCTS.filter(p => {
+          const matchCat = activeCategory === 'all' || p.category === activeCategory;
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          contentEl.innerHTML = '<div class="p-10 text-center"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No matching products found.</p></div>';
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-5 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Product &amp; SKU</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Category</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">GST</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Margin</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Stock</span></th>
+                  <th class="px-4 py-2.5 text-right"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Price</span></th>
+                  <th class="px-5 py-2.5 text-right"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                ${filtered.map(p => {
+                  const margin = p.price > 0 ? (((p.price - p.cost) / p.price) * 100).toFixed(1) : '0.0';
+                  const low = p.stock <= 5;
+                  return `
+                    <tr class="hover:bg-light-surface-container-low transition-colors">
+                      <td class="px-5 py-3">
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">${p.name}</p>
+                        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#${p.sku}</p>
+                      </td>
+                      <td class="px-4 py-3"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">${p.category}</span></td>
+                      <td class="px-4 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${p.gst}%</span></td>
+                      <td class="px-4 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">${margin}%</span></td>
+                      <td class="px-4 py-3">
+                        <div class="inline-flex items-center gap-1.5">
+                          <button type="button" data-stock-dec="${p.sku}" aria-label="Decrease stock" class="stock-dec w-6 h-6 rounded-sm border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center text-light-on-surface">-</button>
+                          <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full font-mono text-mono-sm tabular-nums ${low ? 'bg-warning-container text-on-warning-container' : 'bg-light-surface-container text-light-on-surface'}">${p.stock}</span>
+                          <button type="button" data-stock-inc="${p.sku}" aria-label="Increase stock" class="stock-inc w-6 h-6 rounded-sm border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center text-light-on-surface">+</button>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(p.price)}</span></td>
+                      <td class="px-5 py-3 text-right">
+                        <button type="button" data-del="${p.sku}" aria-label="Delete product" class="del-btn text-light-on-surface-variant hover:text-light-error p-1">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        contentEl.querySelectorAll('.stock-inc').forEach(b => b.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.sku === b.dataset.stockInc);
+          if (item) { item.stock += 1; renderProducts(); }
+        }));
+        contentEl.querySelectorAll('.stock-dec').forEach(b => b.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.sku === b.dataset.stockDec);
+          if (item && item.stock > 0) { item.stock -= 1; renderProducts(); }
+        }));
+        contentEl.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => {
+          const idx = PRODUCTS.findIndex(x => x.sku === b.dataset.del);
+          if (idx !== -1) { PRODUCTS.splice(idx, 1); renderProducts(); }
+        }));
+      }
+
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.dataset.category;
+          document.querySelectorAll('.cat-tab').forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'cat-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-tap-feedback'
+              : 'cat-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback';
+          });
+          renderProducts();
+        });
+      });
+
+      document.getElementById('product-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('btn-add-product').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-save-product').addEventListener('click', () => {
+        const nameEl = document.getElementById('new-prod-name');
+        const skuEl = document.getElementById('new-prod-sku');
+        const catEl = document.getElementById('new-prod-cat');
+        const priceEl = document.getElementById('new-prod-price');
+        const costEl = document.getElementById('new-prod-cost');
+        const stockEl = document.getElementById('new-prod-stock');
+        const gstEl = document.getElementById('new-prod-gst');
+
+        const name = nameEl.value.trim();
+        const price = parseFloat(priceEl.value);
+        if (!name || isNaN(price) || price <= 0) {
+          showToast('Enter a valid product name and selling price');
+          return;
+        }
+        const cost = parseFloat(costEl.value) || 0;
+        const stock = parseInt(stockEl.value, 10) || 0;
+        const sku = skuEl.value.trim() || ('PR-' + (101 + PRODUCTS.length));
+        PRODUCTS.push({
+          sku,
+          name,
+          category: catEl.value,
+          price,
+          cost,
+          stock,
+          gst: parseInt(gstEl.value, 10) || 0
+        });
+        nameEl.value = '';
+        skuEl.value = '';
+        priceEl.value = '';
+        costEl.value = '';
+        closeModal();
+        renderProducts();
+        showToast(name + ' added to catalog');
+      });
+
+      renderProducts();
+    })();
+  </script>
+
+
+</body></html>

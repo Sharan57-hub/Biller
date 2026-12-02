@@ -1,0 +1,111 @@
+-- PulseRegister Supabase Database Schema
+-- Run this SQL once in your Supabase Dashboard -> SQL Editor
+
+CREATE TABLE IF NOT EXISTS users (
+  uid TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  display_name TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS store_settings (
+  user_uid TEXT PRIMARY KEY REFERENCES users(uid) ON DELETE CASCADE,
+  whatsapp_receipts BOOLEAN NOT NULL DEFAULT TRUE,
+  split_billing BOOLEAN NOT NULL DEFAULT TRUE,
+  offline_queue BOOLEAN NOT NULL DEFAULT TRUE,
+  live_margin_preview BOOLEAN NOT NULL DEFAULT TRUE,
+  track_stock BOOLEAN NOT NULL DEFAULT FALSE,
+  default_gst DOUBLE PRECISION NOT NULL DEFAULT 18,
+  next_ticket_number INTEGER NOT NULL DEFAULT 1001,
+  active_store_code TEXT NOT NULL DEFAULT 'STR-01',
+  active_cashier_code TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS stores (
+  id BIGSERIAL PRIMARY KEY,
+  user_uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+  code TEXT NOT NULL,
+  name TEXT NOT NULL,
+  city TEXT NOT NULL,
+  badge_text TEXT NOT NULL DEFAULT 'Synced',
+  badge_tone TEXT NOT NULL DEFAULT 'success',
+  terminal_count INTEGER NOT NULL DEFAULT 1,
+  gstin TEXT NOT NULL,
+  prefix TEXT NOT NULL,
+  terminals JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_uid, code)
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id BIGSERIAL PRIMARY KEY,
+  user_uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+  sku TEXT NOT NULL,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  price DOUBLE PRECISION NOT NULL,
+  cost DOUBLE PRECISION NOT NULL,
+  stock INTEGER NOT NULL DEFAULT 0,
+  track_stock BOOLEAN NOT NULL DEFAULT FALSE,
+  gst DOUBLE PRECISION NOT NULL DEFAULT 18,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_uid, sku)
+);
+
+CREATE TABLE IF NOT EXISTS customers (
+  id BIGSERIAL PRIMARY KEY,
+  user_uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+  code TEXT NOT NULL,
+  name TEXT NOT NULL,
+  tier TEXT NOT NULL DEFAULT 'Regular',
+  points INTEGER NOT NULL DEFAULT 0,
+  credit_amount DOUBLE PRECISION NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_uid, code)
+);
+
+CREATE TABLE IF NOT EXISTS staff_members (
+  id BIGSERIAL PRIMARY KEY,
+  user_uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+  code TEXT NOT NULL,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  branch TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'On Shift',
+  sales DOUBLE PRECISION NOT NULL DEFAULT 0,
+  tickets INTEGER NOT NULL DEFAULT 0,
+  pin TEXT NOT NULL,
+  permissions JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_uid, code)
+);
+
+CREATE TABLE IF NOT EXISTS held_orders (
+  id BIGSERIAL PRIMARY KEY,
+  user_uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+  ticket_id INTEGER NOT NULL,
+  customer JSONB NOT NULL,
+  items JSONB NOT NULL,
+  loyalty_applied BOOLEAN NOT NULL DEFAULT FALSE,
+  tip_rate DOUBLE PRECISION NOT NULL DEFAULT 0,
+  held_at TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_uid, ticket_id)
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id BIGSERIAL PRIMARY KEY,
+  user_uid TEXT NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+  ticket TEXT NOT NULL,
+  customer TEXT NOT NULL,
+  tender TEXT NOT NULL,
+  margin DOUBLE PRECISION NOT NULL,
+  total DOUBLE PRECISION NOT NULL,
+  subtotal DOUBLE PRECISION NOT NULL,
+  cost DOUBLE PRECISION NOT NULL,
+  timestamp TEXT NOT NULL,
+  created_at_ms BIGINT NOT NULL,
+  items JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

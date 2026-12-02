@@ -1,0 +1,585 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseRegister — Real-Time Sales Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1382f74613cbf0bb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#CA8A04',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#93000B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B91C1C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDB',
+        'light-on-secondary-container': '#442C00',
+        'light-tertiary': '#00497F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EAF1FF',
+        'light-on-tertiary-container': '#001C37',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9F7F3',
+        'light-on-background': '#1F1B18',
+        'light-surface': '#F9F7F3',
+        'light-surface-dim': '#EAE5DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#ECE7DF',
+        'light-surface-container-high': '#E4DED4',
+        'light-surface-container-highest': '#DDD6CA',
+        'light-on-surface': '#1F1B18',
+        'light-surface-variant': '#E4DED4',
+        'light-on-surface-variant': '#5C544D',
+        'light-outline': '#857C73',
+        'light-outline-variant': '#D5CEC3',
+        'light-inverse-surface': '#2D2723',
+        'light-inverse-on-surface': '#F9F7F3',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#B91C1C',
+        'dark-on-primary-container': '#FFDAD6',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#614000',
+        'dark-on-secondary-container': '#FFEEDB',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1A1614',
+        'dark-on-background': '#F2ECE6',
+        'dark-surface': '#1A1614',
+        'dark-surface-dim': '#14110F',
+        'dark-surface-bright': '#38322E',
+        'dark-surface-container-lowest': '#120F0D',
+        'dark-surface-container-low': '#221D1A',
+        'dark-surface-container': '#28231F',
+        'dark-surface-container-high': '#322C28',
+        'dark-surface-container-highest': '#3D3631',
+        'dark-on-surface': '#F2ECE6',
+        'dark-surface-variant': '#3D3631',
+        'dark-on-surface-variant': '#C7BEB5',
+        'dark-outline': '#938A81',
+        'dark-outline-variant': '#474039',
+        'dark-inverse-surface': '#F2ECE6',
+        'dark-inverse-on-surface': '#221D1A',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '90ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Left Navigation Rail (64px on desktop — Shell Parity) -->
+    <aside class="w-full lg:w-16 min-h-[56px] lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex lg:flex-col items-center justify-between px-4 py-2.5 lg:py-4 lg:px-0 shrink-0">
+      <div class="flex lg:flex-col items-center gap-4">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" title="PulseRegister">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span>
+        </div>
+
+        <nav aria-label="Primary terminal navigation" class="flex lg:flex-col items-center gap-1.5">
+          <button type="button" aria-label="Register" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+          </button>
+          <button type="button" aria-label="Held Orders" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback relative">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span class="w-2 h-2 rounded-full bg-light-primary absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Customers" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          </button>
+          <button type="button" aria-label="Inventory" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          </button>
+          <button type="button" aria-label="Shift Analytics" aria-current="page" class="w-10 h-10 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary flex items-center justify-center transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex lg:flex-col items-center gap-2">
+        <button type="button" aria-label="Terminal Settings" class="w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center transition-colors duration-tap-feedback">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center" title="Cashier: Marcus Vance">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">MV</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Analytics Workspace -->
+    <main class="flex-1 flex flex-col p-6 gap-5 bg-light-surface">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Real-Time Sales Analytics</h1>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Live Stream</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Customer #02 · Main Floor · Shift started 08:30 AM</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Period Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Analytics time range" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <button type="button" role="tab" data-range="today" aria-selected="true" class="range-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Today</span>
+              </button>
+              <button type="button" role="tab" data-range="7d" aria-selected="false" class="range-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">7 Days</span>
+              </button>
+              <button type="button" role="tab" data-range="30d" aria-selected="false" class="range-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">30 Days</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-refresh-pulse" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-tap-feedback">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Sync Shift</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 4 KPI Metric Cards -->
+      <section aria-label="Key shift metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Gross Sales</span>
+            <span id="kpi-sales-delta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+14.2%</span>
+          </header>
+          <div>
+            <p id="kpi-sales" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">₹1,84,250</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Net after loyalty credits</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tickets Completed</span>
+            <span id="kpi-avg-ticket" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Avg ₹1,561</span>
+          </header>
+          <div>
+            <p id="kpi-tickets" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">118</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">2 tickets currently on hold</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Gross Margin</span>
+            <span id="kpi-profit" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">₹1,17,551</span>
+          </header>
+          <div>
+            <p id="kpi-margin" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">63.8%</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Real-time SKU cost tracking</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">UPI &amp; Split Share</span>
+            <span id="kpi-digital-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">50 txns</span>
+          </header>
+          <div>
+            <p id="kpi-digital" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">42.4%</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Instant receipt adoption 89%</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Analytics Row: Hourly Velocity + Tender & Category Mix -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- Hourly Sales Velocity Chart (7 cols) -->
+        <article class="lg:col-span-7 p-5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Hourly Sales Velocity</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Revenue captured per hour across active customers</p>
+            </div>
+            <div class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Peak Hour</span>
+              <span id="peak-hour-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">12:00 PM · ₹28,400</span>
+            </div>
+          </header>
+
+          <!-- Bar Chart Container -->
+          <div id="velocity-chart" class="grid grid-cols-10 gap-2 items-end h-48 pt-4 border-b border-light-outline-variant pb-2">
+            <!-- Populated via JS -->
+          </div>
+          <div id="velocity-labels" class="grid grid-cols-10 gap-2 text-center">
+            <!-- Populated via JS -->
+          </div>
+        </article>
+
+        <!-- Tender & Industry Category Mix (5 cols) -->
+        <article class="lg:col-span-5 p-5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tender Mix</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">100% settled</span>
+            </header>
+
+            <div class="flex flex-col gap-2.5">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Card Terminal</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">54.0% · ₹99,495</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container">
+                  <div class="h-2 rounded-full bg-light-primary" style="width: 54%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">UPI Instant QR</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">26.4% · ₹48,642</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container">
+                  <div class="h-2 rounded-full bg-light-secondary" style="width: 26.4%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Split Multi-Tender</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">12.0% · ₹22,110</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container">
+                  <div class="h-2 rounded-full bg-light-tertiary" style="width: 12%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Cash Drawer</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">7.6% · ₹14,003</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container">
+                  <div class="h-2 rounded-full bg-light-outline" style="width: 7.6%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-light-outline-variant grid grid-cols-3 gap-2">
+            <div class="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Services</span>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface mt-0.5 tabular-nums">44%</p>
+            </div>
+            <div class="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Retail</span>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface mt-0.5 tabular-nums">38%</p>
+            </div>
+            <div class="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Cafe</span>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface mt-0.5 tabular-nums">18%</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bottom Row: Live Ticket Feed & Top Moving SKUs -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- Live Ticket Feed (7 cols) -->
+        <article class="lg:col-span-7 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col overflow-hidden">
+          <header class="px-5 py-3.5 border-b border-light-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recent Customer Tickets</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Auto-synced</span>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-5 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Ticket</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Customer</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tender</span></th>
+                  <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Margin</span></th>
+                  <th class="px-5 py-2.5 text-right"><span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Total</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">#1047</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Elena Rostova</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface">Split</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">66.4%</span></td>
+                  <td class="px-5 py-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹3,350.00</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">#1045</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Maya Lin</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface">UPI QR</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">71.2%</span></td>
+                  <td class="px-5 py-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,940.00</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">#1044</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Walk-in Guest</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface">Card</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">58.9%</span></td>
+                  <td class="px-5 py-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,650.00</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">#1043</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Jordan Patel</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface">Cash</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">62.0%</span></td>
+                  <td class="px-5 py-3 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹720.00</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Top Moving SKUs & Low-Stock Alerts (5 cols) -->
+        <article class="lg:col-span-5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+          <header class="px-5 py-3.5 border-b border-light-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Top SKUs &amp; Stock Watch</h2>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">2 Low Stock</span>
+          </header>
+
+          <div class="divide-y divide-light-outline-variant">
+            <div class="px-5 py-3 flex items-center justify-between gap-3">
+              <div>
+                <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Style &amp; Cut</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#PR-104 · 24 units</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹22,800.00</span>
+            </div>
+
+            <div class="px-5 py-3 flex items-center justify-between gap-3">
+              <div>
+                <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Express Facial</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#PR-302 · 14 units</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹33,600.00</span>
+            </div>
+
+            <div class="px-5 py-3 flex items-center justify-between gap-3">
+              <div>
+                <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Waxed Apron</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#PR-115 · 11 units</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">3 left</span>
+            </div>
+
+            <div class="px-5 py-3 flex items-center justify-between gap-3">
+              <div>
+                <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Ceramic Tumbler</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#PR-307 · 9 units</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">2 left</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded bg-light-inverse-surface text-light-inverse-on-surface flex items-center gap-2 border border-light-outline-variant">
+    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Shift data synced</span>
+  </div>
+
+  <script>
+    (function () {
+      const DATASETS = {
+        today: {
+          sales: '₹1,84,250', delta: '+14.2%', tickets: '118', avg: 'Avg ₹1,561',
+          margin: '63.8%', profit: '₹1,17,551', digital: '42.4%', digitalCount: '50 txns',
+          peak: '12:00 PM · ₹28,400',
+          hours: [
+            { label: '09a', val: 10500 }, { label: '10a', val: 15400 }, { label: '11a', val: 21200 },
+            { label: '12p', val: 28400 }, { label: '01p', val: 26100 }, { label: '02p', val: 18600 },
+            { label: '03p', val: 19800 }, { label: '04p', val: 23400 }, { label: '05p', val: 14500 },
+            { label: '06p', val: 6350 }
+          ]
+        },
+        '7d': {
+          sales: '₹11,94,000', delta: '+11.8%', tickets: '764', avg: 'Avg ₹1,563',
+          margin: '64.1%', profit: '₹7,65,354', digital: '45.1%', digitalCount: '345 txns',
+          peak: 'Sat · ₹2,34,800',
+          hours: [
+            { label: 'Mon', val: 144400 }, { label: 'Tue', val: 130000 }, { label: 'Wed', val: 155800 },
+            { label: 'Thu', val: 169100 }, { label: 'Fri', val: 201000 }, { label: 'Sat', val: 234800 },
+            { label: 'Sun', val: 158900 }, { label: 'Avg', val: 170570 }, { label: 'Min', val: 130000 },
+            { label: 'Max', val: 234800 }
+          ]
+        },
+        '30d': {
+          sales: '₹48,99,700', delta: '+18.5%', tickets: '3,112', avg: 'Avg ₹1,574',
+          margin: '63.4%', profit: '₹31,06,409', digital: '46.8%', digitalCount: '1,456 txns',
+          peak: 'Wk 3 · ₹13,37,600',
+          hours: [
+            { label: 'W1', val: 1079200 }, { label: 'W2', val: 1185600 }, { label: 'W3', val: 1337600 },
+            { label: 'W4', val: 1297300 }, { label: 'M-1', val: 1060200 }, { label: 'M-2', val: 1121000 },
+            { label: 'M-3', val: 1143800 }, { label: 'M-4', val: 1194000 }, { label: 'Avg', val: 1224925 },
+            { label: 'Goal', val: 1330000 }
+          ]
+        }
+      };
+
+      const chartEl = document.getElementById('velocity-chart');
+      const labelsEl = document.getElementById('velocity-labels');
+
+      function renderRange(key) {
+        const d = DATASETS[key];
+        document.getElementById('kpi-sales').textContent = d.sales;
+        document.getElementById('kpi-sales-delta').textContent = d.delta;
+        document.getElementById('kpi-tickets').textContent = d.tickets;
+        document.getElementById('kpi-avg-ticket').textContent = d.avg;
+        document.getElementById('kpi-margin').textContent = d.margin;
+        document.getElementById('kpi-profit').textContent = d.profit;
+        document.getElementById('kpi-digital').textContent = d.digital;
+        document.getElementById('kpi-digital-count').textContent = d.digitalCount;
+        document.getElementById('peak-hour-label').textContent = d.peak;
+
+        const maxVal = Math.max(...d.hours.map(h => h.val));
+        chartEl.innerHTML = d.hours.map(h => {
+          const pct = Math.max(12, Math.round((h.val / maxVal) * 100));
+          const isPeak = h.val === maxVal;
+          return `
+            <div class="flex flex-col items-center justify-end h-full gap-1 group">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity tabular-nums">₹${h.val.toLocaleString('en-IN')}</span>
+              <div class="w-full rounded-sm ${isPeak ? 'bg-light-primary' : 'bg-light-surface-container-highest group-hover:bg-light-primary-container'} transition-colors" style="height: ${pct}%"></div>
+            </div>
+          `;
+        }).join('');
+
+        labelsEl.innerHTML = d.hours.map(h => `
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${h.label}</span>
+        `).join('');
+      }
+
+      document.querySelectorAll('.range-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.range-tab').forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'range-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-tap-feedback'
+              : 'range-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-tap-feedback';
+          });
+          renderRange(tab.dataset.range);
+        });
+      });
+
+      document.getElementById('btn-refresh-pulse').addEventListener('click', () => {
+        const toast = document.getElementById('toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2400);
+      });
+
+      renderRange('today');
+    })();
+  </script>
+
+
+</body></html>

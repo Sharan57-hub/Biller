@@ -1,0 +1,6 @@
+{
+  "name": "PulseRegister",
+  "description": "Unified multi-store point-of-sale counter terminal, inventory, staff management, and real-time sales analytics suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
