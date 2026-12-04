@@ -189,7 +189,7 @@ export const RegisterView: React.FC = () => {
   const topHoldId = heldOrders[0]?.id;
 
   return (
-    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12">
       {/* Left Column (7 cols): Smart Catalog & Command Bar */}
       <section className="lg:col-span-7 flex flex-col p-5 gap-4 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface">
         {/* Top Utility Header */}

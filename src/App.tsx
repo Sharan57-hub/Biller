@@ -30,11 +30,31 @@ const PulseRegisterShell: React.FC = () => {
     <div className="min-h-screen flex flex-col lg:flex-row bg-light-surface text-light-on-surface font-body antialiased">
       <NavRail />
 
-      {activeView === 'register' && <RegisterView />}
-      {activeView === 'inventory' && <ProductsView />}
-      {activeView === 'staff' && <StaffView />}
-      {activeView === 'analytics' && <AnalyticsView />}
-      {activeView === 'settings' && <SettingsView />}
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="px-6 py-3.5 bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-4 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                point_of_sale
+              </span>
+            </div>
+            <div className="min-w-0">
+              <h1 className="font-headline text-headline-lg text-light-on-surface truncate">
+                Biller Management Dashboard
+              </h1>
+              <p className="font-body text-body-sm text-light-on-surface-variant truncate">
+                Welcome back — manage counter billing, inventory, staff, and live analytics
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {activeView === 'register' && <RegisterView />}
+        {activeView === 'inventory' && <ProductsView />}
+        {activeView === 'staff' && <StaffView />}
+        {activeView === 'analytics' && <AnalyticsView />}
+        {activeView === 'settings' && <SettingsView />}
+      </div>
 
       <HeldOrdersModal />
 
